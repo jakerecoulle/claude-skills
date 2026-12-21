@@ -1,0 +1,10 @@
+{
+  "name": "explain-simply",
+  "version": "1.0.0",
+  "description": "Explain anything in an ADHD-friendly way: answer first, visuals over paragraphs, numbered steps, one next action.",
+  "author": { "name": "jakerecoulle", "url": "https://github.com/jakerecoulle" },
+  "homepage": "https://github.com/jakerecoulle/claude-skills/tree/main/plugins/explain-simply",
+  "repository": "https://github.com/jakerecoulle/claude-skills",
+  "license": "MIT",
+  "keywords": ["adhd", "accessibility", "explain", "eli5", "communication"]
+}
