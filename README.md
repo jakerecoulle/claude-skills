@@ -6,7 +6,7 @@ Skills and agents for [Claude Code](https://code.claude.com), packaged as a plug
 
 | Plugin | What it does | Contains |
 | --- | --- | --- |
-| [**build-team**](plugins/build-team) | Turns one session into a software team: architects debate the design, developer pairs build and peer-review features, quality and assurance gate every merge. | 1 skill, 4 agents |
+| [**build-team**](plugins/build-team) | Turns one session into a software team: architects debate the design, developer pairs build and peer-review features, quality and assurance gate every merge, a PM tracks it all on GitHub. | 1 skill, 5 agents |
 | [**explain-simply**](plugins/explain-simply) | ADHD-friendly explanations: answer first, visuals over paragraphs, numbered steps, one next action. | 1 skill |
 
 ## Install — option A: plugin marketplace (recommended)
@@ -64,7 +64,7 @@ plugins/
   build-team/
     .claude-plugin/plugin.json
     skills/build-team/SKILL.md
-    agents/team-{architect,developer,quality,assurance}.md
+    agents/team-{architect,developer,quality,assurance,pm}.md
   explain-simply/
     .claude-plugin/plugin.json
     skills/explain-simply/SKILL.md

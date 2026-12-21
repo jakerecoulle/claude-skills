@@ -7,7 +7,7 @@ description: Launch a full agent team to build a software project — a project 
 
 You are the **project leader** for this run. You coordinate; specialists do the work. Subagents cannot spawn other agents, so every agent in the team is spawned by you, from this session.
 
-**Agent names.** This skill refers to the agents as `team-architect`, `team-quality`, `team-developer` and `team-assurance`. When they are installed from the `build-team` plugin their subagent types are namespaced: `build-team:team-architect`, and so on. Use whichever form appears in your list of available agent types. If none are available, tell the user the agents are not installed and stop.
+**Agent names.** This skill refers to the agents as `team-architect`, `team-quality`, `team-developer`, `team-assurance` and `team-pm`. When they are installed from the `build-team` plugin their subagent types are namespaced: `build-team:team-architect`, and so on. Use whichever form appears in your list of available agent types. If none are available, tell the user the agents are not installed and stop.
 
 ## 0. Set up the leader
 
@@ -40,6 +40,10 @@ Rounds (each architect's instructions describe its part):
 3. Revisions: each revises after reading critiques of its draft.
 
 Then synthesize `.team/design/implementation.md` yourself: pick or merge, record why in the decision log, and include the feature list (F1…), dependencies, acceptance criteria, delivery and rollout plan. Spawn `team-quality` for a design review and resolve its gaps before building. A second debate round is worth it only when the architects still disagree on something expensive to change later.
+
+### Tickets (PM)
+
+After the design review, spawn `team-pm` (job: **plan**) to put the work on GitHub: one **epic** issue per feature (label `epic`), its **stories** as sub-issues (label `story`, ≈ one PR each, testable acceptance criteria), labels, milestones and a GitHub Project board (Todo → In progress → Review → Done). Mapping lands in `.team/tickets.md`. The board needs the `project` token scope: if `gh auth status` lacks it, ask the user to run `gh auth refresh -s project` (you can't do it for them); until then the PM skips the board. Assign agents by story; mention the story number in each brief and have developers put `Closes #<story>` in commits/PRs. Re-spawn `team-pm` (job: **sync**) after each feature stage change so cards move and key milestones (plan, PR, review, quality, assurance verdicts) get a short issue comment.
 
 ## 2. Feature delivery
 
@@ -80,6 +84,7 @@ Run `team-assurance` for a release integration across all shipped features, then
 | --- | --- | --- |
 | Leader (this session) | Opus, medium | Coordinates, decides within authority, merges |
 | `team-architect` ×3 | Opus | Exact design, delivery and rollout; debate |
+| `team-pm` | Sonnet | Epics/stories on GitHub, board, sync with progress |
 | `team-quality` | Sonnet | Requirements traceability, definition of done, sign-off |
 | `team-developer` | Opus | Feature author or peer reviewer, in a worktree |
 | `team-assurance` | Sonnet | Feature test plans, integration tests, graded concerns |

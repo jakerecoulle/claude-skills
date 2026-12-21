@@ -9,10 +9,16 @@
     {
       "name": "build-team",
       "source": "./plugins/build-team",
-      "description": "Launch an agent team to build a project: architects debate the design, developer pairs build and peer-review features, quality and assurance gate every merge.",
-      "version": "1.0.0",
+      "description": "Launch an agent team to build a project: architects debate the design, developer pairs build and peer-review features, quality and assurance gate every merge. A PM agent tracks it as GitHub epics and stories.",
+      "version": "1.1.0",
       "category": "development",
-      "tags": ["agents", "team", "architecture", "code-review", "testing"]
+      "tags": [
+        "agents",
+        "team",
+        "architecture",
+        "code-review",
+        "testing"
+      ]
     },
     {
       "name": "explain-simply",
@@ -20,7 +26,13 @@
       "description": "Explain anything in an ADHD-friendly way: answer first, visuals over paragraphs, numbered steps, one next action.",
       "version": "1.0.0",
       "category": "productivity",
-      "tags": ["adhd", "accessibility", "explain", "eli5", "communication"]
+      "tags": [
+        "adhd",
+        "accessibility",
+        "explain",
+        "eli5",
+        "communication"
+      ]
     }
   ]
 }
