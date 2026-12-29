@@ -1,6 +1,6 @@
 {
   "name": "build-team",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Launch an agent team to build a project: architects debate the design, developer pairs build and peer-review features, quality and assurance gate every merge.",
   "author": {
     "name": "jakerecoulle",

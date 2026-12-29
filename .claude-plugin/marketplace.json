@@ -9,8 +9,8 @@
     {
       "name": "build-team",
       "source": "./plugins/build-team",
-      "description": "Launch an agent team to build a project: architects debate the design, developer pairs build and peer-review features, quality and assurance gate every merge. A PM agent tracks it as GitHub epics and stories.",
-      "version": "1.1.0",
+      "description": "Launch an agent team to build a project: architects debate the design, developer pairs build and peer-review features, quality and assurance gate every merge. A PM agent tracks it as GitHub epics and stories, and Team Live shows it all on an animated local dashboard.",
+      "version": "1.2.0",
       "category": "development",
       "tags": [
         "agents",

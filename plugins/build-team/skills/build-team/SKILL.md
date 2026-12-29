@@ -18,6 +18,7 @@ You are the **project leader** for this run. You coordinate; specialists do the 
    - **Authority**: what you decide alone vs. what goes to the user (below).
    - Decision log (append-only, dated, one line each).
 4. Show the user the charter in a few bullets and confirm before spending effort on architecture.
+5. Start **Team Live** (see "Team Live dashboard" below), offer it to the user, and write `.team/live/leader.json`. Update that file whenever the phase, the roles or what you wait on from the user changes.
 
 ### Your authority
 
@@ -77,6 +78,53 @@ Run `team-assurance` for a release integration across all shipped features, then
 - **Cost**: these agents are expensive. Skip steps that add nothing for a tiny feature (e.g. one architect for a trivial change, no debate), and say you skipped them.
 - **Status updates to the user**: short and visual — a table of features × stage (✅ / 🔄 / ⛔), plus what needs their decision. No walls of text.
 - **Board**: keep `.team/status.md` current with that same table so the user can glance at it any time.
+- **Every agent task has a ticket**: before spawning or re-tasking any agent (architects, designers and reviewers too, not only developers), make sure a GitHub issue exists for exactly that task (`gh issue create`, label by role, under its epic). Put the number in the brief and in `leader.json` `roles` (`{"role", "issue", "branch", "pr"}`) so Team Live links it. The agent comments its result on the issue; close it when the task is done. The user follows the work through these tickets.
+- **No key-shaped strings in commits**, not even fake ones in tests or fixtures: build them at run time (e.g. `'gh' + 'p_' + 'X'.repeat(24)`).
+
+## Team Live dashboard
+
+An animated local page that shows the team at work: a phase timeline, the leader in the centre with every active agent around it (pulsing while working, with a live line such as "reading lom.js"), the GitHub issues and PRs each agent holds, a message board of every leader ↔ agent message, the decision log and recent commits. It is read-only, needs only Node 20+, and binds to 127.0.0.1.
+
+**Start it** in the background from the project root, using the skill's base directory (`${CLAUDE_PLUGIN_ROOT}/skills/build-team` for a plugin install, `~/.claude/skills/build-team` for a manual one):
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/skills/build-team/team-live/server.mjs" --project .
+```
+
+Options: `--session <id>` if it picks the wrong Claude session, `--port <n>` (default 47950). Offer it to the user in one line, and open http://127.0.0.1:47950 in the built-in browser if you have one. Stop it when the run ends.
+
+**Keep `.team/live/leader.json` current** (rewrite the whole file each time):
+
+```json
+{
+  "updated": "2030-01-02T10:00:00Z",
+  "project": "Short project name",
+  "phase": "One line: what is happening now",
+  "phases": [
+    { "name": "Architecture", "state": "done" },
+    { "name": "Build iteration 1", "state": "now" },
+    { "name": "Release", "state": "todo" },
+    { "name": "Phone app", "state": "later" }
+  ],
+  "waiting_on_user": ["Go-ahead to build iteration 1"],
+  "roles": {
+    "<agent id>": "Skeptic architect",
+    "<other agent id>": { "role": "Developer F3", "issue": 12, "pr": 15, "branch": "team/F3-capture" }
+  }
+}
+```
+
+- `phases[].state`: `done`, `now`, `todo` or `later`. The `now` phase glows.
+- `waiting_on_user`: anything here shows as an amber "Waiting on you" banner. Empty it once answered.
+- `roles`: the agent id is in the Agent tool's result. Give a plain role name, or an object that links the agent to its issue, PR and branch, so the user can click straight to the work. Without it the page falls back to `#123` mentions in the agent's brief, `F<n>` → epic in `.team/tickets.md`, and the branch the agent pushed.
+
+**Message board**: briefs, later messages and reports are picked up from the agent transcripts on their own. To add your own line (a decision, a hand-off), append one JSON line to `.team/live/messages.jsonl`:
+
+```json
+{"ts": "2030-01-02T10:05:00Z", "from": "leader", "to": "team", "text": "F2 is next; F3 waits on the spike"}
+```
+
+GitHub titles, states and the issues board need the `gh` CLI signed in. Without it the chips still link to GitHub.
 
 ## Team roster
 

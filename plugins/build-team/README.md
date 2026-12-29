@@ -61,6 +61,26 @@ Everything lands in `.team/` in your repo:
 | `features/<id>/` | Test plan, plan, bench, review, quality, assurance |
 | `tickets.md` | Feature → epic / story issue numbers |
 | `followups.md` | Deferred minor concerns |
+| `live/leader.json` | Phase, roles and "waiting on you", for Team Live |
+| `live/messages.jsonl` | Leader notes for the Team Live message board |
+
+## Team Live
+
+An animated dashboard of the team at work, on your machine only (Node 20+, no installs):
+
+- Phase timeline, with the current phase glowing, and an amber **Waiting on you** banner.
+- The leader in the centre with each active agent around it: pulsing while working, with a live line ("reading lom.js", "writing code").
+- Chips on each agent link to its GitHub issue, PR or branch; an issues board highlights the work agents hold.
+- A **message board** of every brief, message and report between the leader and the agents.
+- Decision log, recent commits, and past runs by day.
+
+The leader starts it for you and opens http://127.0.0.1:47950. To run it yourself:
+
+```bash
+node <plugin dir>/skills/build-team/team-live/server.mjs --project .
+```
+
+Message text stays on the local page; token-like strings are redacted.
 
 ## GitHub board
 

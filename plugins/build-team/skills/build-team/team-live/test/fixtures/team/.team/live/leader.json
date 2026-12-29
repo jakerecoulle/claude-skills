@@ -1,0 +1,11 @@
+{
+  "updated": "2030-01-02T10:00:00Z",
+  "project": "Demo project",
+  "phase": "Build iteration 1",
+  "phases": [{"name": "Brief", "state": "done"}, {"name": "Build", "state": "now"}, {"name": "Release", "state": "todo"}],
+  "waiting_on_user": ["Pick a colour"],
+  "roles": {
+    "aaa111": "Pragmatist architect",
+    "bbb222": {"role": "Developer F2", "issue": 7, "branch": "team/F2-widget", "pr": 9}
+  }
+}
