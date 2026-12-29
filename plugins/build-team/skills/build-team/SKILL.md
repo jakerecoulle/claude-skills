@@ -78,6 +78,7 @@ Run `team-assurance` for a release integration across all shipped features, then
 - **Cost**: these agents are expensive. Skip steps that add nothing for a tiny feature (e.g. one architect for a trivial change, no debate), and say you skipped them.
 - **Status updates to the user**: short and visual — a table of features × stage (✅ / 🔄 / ⛔), plus what needs their decision. No walls of text.
 - **Board**: keep `.team/status.md` current with that same table so the user can glance at it any time.
+- **Worktrees come from your current folder**: an `isolation: worktree` agent's worktree is cut from the repo your shell is in at spawn time. `cd` into the project repo (and check `git remote -v`) before spawning, and tell agents to check it first.
 - **Every agent task has a ticket**: before spawning or re-tasking any agent (architects, designers and reviewers too, not only developers), make sure a GitHub issue exists for exactly that task (`gh issue create`, label by role, under its epic). Put the number in the brief and in `leader.json` `roles` (`{"role", "issue", "branch", "pr"}`) so Team Live links it. The agent comments its result on the issue; close it when the task is done. The user follows the work through these tickets.
 - **No key-shaped strings in commits**, not even fake ones in tests or fixtures: build them at run time (e.g. `'gh' + 'p_' + 'X'.repeat(24)`).
 
