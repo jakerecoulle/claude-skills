@@ -80,6 +80,7 @@ Run `team-assurance` for a release integration across all shipped features, then
 - **Board**: keep `.team/status.md` current with that same table so the user can glance at it any time.
 - **Worktrees come from your current folder**: an `isolation: worktree` agent's worktree is cut from the repo your shell is in at spawn time. `cd` into the project repo (and check `git remote -v`) before spawning, and tell agents to check it first.
 - **Every agent task has a ticket**: before spawning or re-tasking any agent (architects, designers and reviewers too, not only developers), make sure a GitHub issue exists for exactly that task (`gh issue create`, label by role, under its epic). Put the number in the brief and in `leader.json` `roles` (`{"role", "issue", "branch", "pr"}`) so Team Live links it. The agent comments its result on the issue; close it when the task is done. The user follows the work through these tickets.
+- **Tickets read for humans first**: every issue opens with `## In plain words` (What / You'll notice, 2–4 jargon-free lines); agent detail goes below in a collapsed `<details>` block.
 - **Every bug gets an issue**: any bug found by review, quality, assurance, a Live/manual run or the user is logged as a GitHub issue (label `bug`, plus area) before or as it is fixed; the fixing PR says `Fixes #N`. Deferred bugs also get label `followup`.
 - **No key-shaped strings in commits**, not even fake ones in tests or fixtures: build them at run time (e.g. `'gh' + 'p_' + 'X'.repeat(24)`).
 
